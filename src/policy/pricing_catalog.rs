@@ -390,15 +390,6 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         cache_write_1h_per_1m: None,
     },
     CatalogRow {
-        id: "gemini-2.0-flash",
-        provider: "google",
-        input_per_1m: 0.15,
-        output_per_1m: 0.6,
-        cached_input_per_1m: None,
-        cache_write_per_1m: Some(0.0),
-        cache_write_1h_per_1m: None,
-    },
-    CatalogRow {
         id: "gemini-2.5-pro",
         provider: "google",
         input_per_1m: 1.25,

@@ -600,17 +600,17 @@
 		},
 		{
 			"id": "gemini-2.0-flash",
-			"provider": "google",
+			"provider": "legacy",
 			"inputPer1m": 0.15,
 			"outputPer1m": 0.6,
 			"averagePer1m": 0.375,
 			"cachedInputPer1m": null,
-			"cacheWritePer1m": 0.0,
+			"cacheWritePer1m": null,
 			"cacheWrite1hPer1m": null,
 			"cachedInputBasis": null,
 			"platformKey": "gemini-2.0-flash",
-			"legacy": false,
-			"targets": ["rust", "typescript"],
+			"legacy": true,
+			"targets": ["typescript"],
 			"source": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
 		},
 		{

@@ -1447,6 +1447,20 @@ mod tests {
     }
 
     #[test]
+    fn gemini_2_0_flash_variants_stay_uncatalogued_so_they_hold_at_the_unknown_maximum() {
+        for model in [
+            "gemini-2.0-flash",
+            "gemini-2.0-flash-preview-image-generation",
+            "gemini-2.0-flash-live-001",
+        ] {
+            assert!(
+                rates_at(model, 0, at("2026-12-10T00:00:00Z")).is_none(),
+                "{model} must not resolve to a text row"
+            );
+        }
+    }
+
+    #[test]
     fn exact_lookup() {
         let p = lookup("gpt-4o").unwrap();
         assert_eq!(p.input_per_1m, 2.50);
@@ -2091,7 +2105,7 @@ mod tests {
     #[test]
     fn models_the_platform_pays_for_price_from_their_own_rows() {
         type Rates = (f64, f64, Option<f64>, Option<f64>, Option<f64>);
-        let cases: [(&str, Rates); 13] = [
+        let cases: [(&str, Rates); 12] = [
             ("gpt-6.1-sol", (2.00, 10.00, Some(0.10), Some(2.50), None)),
             ("gpt-5.5", (5.00, 30.00, Some(0.50), Some(0.0), None)),
             ("gpt-5.4", (2.50, 15.00, Some(0.25), Some(0.0), None)),
@@ -2109,7 +2123,6 @@ mod tests {
             ),
             ("openai/gpt-oss-120b", (0.33, 0.71, None, None, None)),
             ("openai/gpt-oss-20b", (0.17, 0.36, None, None, None)),
-            ("gemini-2.0-flash", (0.15, 0.60, None, Some(0.0), None)),
             ("gemini-3-flash", (0.50, 3.00, Some(0.05), Some(0.0), None)),
         ];
         for (model, expected) in cases {
