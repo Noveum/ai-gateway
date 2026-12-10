@@ -17,7 +17,7 @@
 
 /// The rate card these rows came from. Recorded on every usage and
 /// reservation record so a billed amount can be traced back to it.
-pub const CATALOG_VERSION: &str = "2026.08.23";
+pub const CATALOG_VERSION: &str = "2026.12.10";
 
 /// One model's published rates.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -72,6 +72,69 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         output_per_1m: 75.0,
         cached_input_per_1m: Some(1.25),
         cache_write_per_1m: Some(15.625),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-6.1-sol",
+        provider: "openai",
+        input_per_1m: 2.0,
+        output_per_1m: 10.0,
+        cached_input_per_1m: Some(0.1),
+        cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.5",
+        provider: "openai",
+        input_per_1m: 5.0,
+        output_per_1m: 30.0,
+        cached_input_per_1m: Some(0.5),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.4",
+        provider: "openai",
+        input_per_1m: 2.5,
+        output_per_1m: 15.0,
+        cached_input_per_1m: Some(0.25),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.4-mini",
+        provider: "openai",
+        input_per_1m: 0.75,
+        output_per_1m: 4.5,
+        cached_input_per_1m: Some(0.075),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.4-nano",
+        provider: "openai",
+        input_per_1m: 0.2,
+        output_per_1m: 1.25,
+        cached_input_per_1m: Some(0.02),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.2",
+        provider: "openai",
+        input_per_1m: 1.75,
+        output_per_1m: 14.0,
+        cached_input_per_1m: Some(0.175),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-5.1",
+        provider: "openai",
+        input_per_1m: 1.25,
+        output_per_1m: 10.0,
+        cached_input_per_1m: Some(0.125),
+        cache_write_per_1m: Some(0.0),
         cache_write_1h_per_1m: None,
     },
     CatalogRow {
@@ -201,6 +264,15 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         cache_write_1h_per_1m: Some(4.0),
     },
     CatalogRow {
+        id: "claude-opus-5-5",
+        provider: "anthropic",
+        input_per_1m: 4.0,
+        output_per_1m: 20.0,
+        cached_input_per_1m: Some(0.2),
+        cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: Some(8.0),
+    },
+    CatalogRow {
         id: "claude-opus-5",
         provider: "anthropic",
         input_per_1m: 5.0,
@@ -229,6 +301,15 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
     },
     CatalogRow {
         id: "claude-opus-4-6",
+        provider: "anthropic",
+        input_per_1m: 5.0,
+        output_per_1m: 25.0,
+        cached_input_per_1m: Some(0.5),
+        cache_write_per_1m: Some(6.25),
+        cache_write_1h_per_1m: Some(10.0),
+    },
+    CatalogRow {
+        id: "claude-opus-4-5",
         provider: "anthropic",
         input_per_1m: 5.0,
         output_per_1m: 25.0,
@@ -300,6 +381,24 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         cache_write_1h_per_1m: None,
     },
     CatalogRow {
+        id: "gemini-3-flash",
+        provider: "google",
+        input_per_1m: 0.5,
+        output_per_1m: 3.0,
+        cached_input_per_1m: Some(0.05),
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gemini-2.0-flash",
+        provider: "google",
+        input_per_1m: 0.15,
+        output_per_1m: 0.6,
+        cached_input_per_1m: None,
+        cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
         id: "gemini-2.5-pro",
         provider: "google",
         input_per_1m: 1.25,
@@ -356,8 +455,8 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
     CatalogRow {
         id: "openai/gpt-oss-120b",
         provider: "groq",
-        input_per_1m: 0.15,
-        output_per_1m: 0.6,
+        input_per_1m: 0.33,
+        output_per_1m: 0.71,
         cached_input_per_1m: None,
         cache_write_per_1m: None,
         cache_write_1h_per_1m: None,
@@ -365,8 +464,8 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
     CatalogRow {
         id: "openai/gpt-oss-20b",
         provider: "groq",
-        input_per_1m: 0.075,
-        output_per_1m: 0.3,
+        input_per_1m: 0.17,
+        output_per_1m: 0.36,
         cached_input_per_1m: None,
         cache_write_per_1m: None,
         cache_write_1h_per_1m: None,
@@ -664,6 +763,7 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
 /// Exact provider aliases resolved before family matching, `(alias, concrete_id)`.
 pub const MODEL_ALIASES: &[(&str, &str)] = &[
     ("gpt-5.6", "gpt-5.6-sol"),
+    ("gemini-3-flash-preview", "gemini-3-flash"),
     ("daybreak-blue-latest", "gpt-5.6-sol"),
     ("daybreak-red-latest", "gpt-5.6-cyber"),
 ];
@@ -681,6 +781,30 @@ pub struct LongContextRow {
 }
 
 pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
+    LongContextRow {
+        id: "gpt-6.1-sol",
+        threshold_input_tokens: 272000,
+        input_per_1m: 4.0,
+        output_per_1m: 15.0,
+        cached_input_per_1m: Some(0.2),
+        cache_write_per_1m: Some(5.0),
+    },
+    LongContextRow {
+        id: "gpt-5.5",
+        threshold_input_tokens: 272000,
+        input_per_1m: 10.0,
+        output_per_1m: 45.0,
+        cached_input_per_1m: Some(1.0),
+        cache_write_per_1m: Some(0.0),
+    },
+    LongContextRow {
+        id: "gpt-5.4",
+        threshold_input_tokens: 272000,
+        input_per_1m: 5.0,
+        output_per_1m: 22.5,
+        cached_input_per_1m: Some(0.5),
+        cache_write_per_1m: Some(0.0),
+    },
     LongContextRow {
         id: "gpt-5.6-luna",
         threshold_input_tokens: 272000,

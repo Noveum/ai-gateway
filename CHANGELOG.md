@@ -20,6 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Pricing catalog `2026.12.10`: adds `gpt-6.1-sol`, `gpt-5.5` and `gpt-5.2`;
+  promotes `gpt-5.1`, the `gpt-5.4` family, `gemini-3-flash` and
+  `gemini-2.0-flash` from platform-only legacy rows to gateway-priced rows at
+  their current rates; adds the bare `claude-opus-4-5` and `claude-opus-5-5`
+  ids (they previously fell to an unknown or an older row); corrects Groq
+  `gpt-oss-120b`/`gpt-oss-20b`; adds the `gemini-3-flash-preview` alias and
+  272K long-context tiers for `gpt-6.1-sol`, `gpt-5.5` and `gpt-5.4`. A
+  long-context tier now applies only to the model whose own row priced the
+  request, so `gpt-5.4-mini`/`-nano` never inherit the `gpt-5.4` tier.
 - Supply-chain gate is green again: lockfile upgrades clear every RUSTSEC
   advisory that has a patched release (rustls, rustls-webpki, webpki-roots,
   tokio, zstd, url, quinn, ctutils, chacha20, aws-smithy). The unmaintained

@@ -1,5 +1,5 @@
 {
-  "version": "2026.08.23",
+  "version": "2026.12.10",
 	"units": "USD per 1,000,000 tokens",
 	"notes": [
 		"SINGLE SOURCE OF TRUTH for LLM rates. The gateway's Rust table (src/policy/pricing_catalog.rs) and the platform's TypeScript table (packages/telemetry/src/pricing/generated/index.ts) are hand-maintained copies of these rows. Edit this file first, then mirror the same change into both tables by hand.",
@@ -73,6 +73,111 @@
       "targets": ["rust", "typescript"],
       "source": "https://developers.openai.com/api/docs/pricing"
     },
+		{
+			"id": "gpt-6.1-sol",
+			"provider": "openai",
+			"inputPer1m": 2.0,
+			"outputPer1m": 10.0,
+			"averagePer1m": 6.0,
+			"cachedInputPer1m": 0.1,
+			"cacheWritePer1m": 2.5,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-6.1-sol",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.5",
+			"provider": "openai",
+			"inputPer1m": 5.0,
+			"outputPer1m": 30.0,
+			"averagePer1m": 17.5,
+			"cachedInputPer1m": 0.5,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.5",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.4",
+			"provider": "openai",
+			"inputPer1m": 2.5,
+			"outputPer1m": 15.0,
+			"averagePer1m": 8.75,
+			"cachedInputPer1m": 0.25,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.4",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.4-mini",
+			"provider": "openai",
+			"inputPer1m": 0.75,
+			"outputPer1m": 4.5,
+			"averagePer1m": 2.625,
+			"cachedInputPer1m": 0.075,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.4-mini",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.4-nano",
+			"provider": "openai",
+			"inputPer1m": 0.2,
+			"outputPer1m": 1.25,
+			"averagePer1m": 0.725,
+			"cachedInputPer1m": 0.02,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.4-nano",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.2",
+			"provider": "openai",
+			"inputPer1m": 1.75,
+			"outputPer1m": 14.0,
+			"averagePer1m": 7.875,
+			"cachedInputPer1m": 0.175,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.2",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.1",
+			"provider": "openai",
+			"inputPer1m": 1.25,
+			"outputPer1m": 10.0,
+			"averagePer1m": 5.625,
+			"cachedInputPer1m": 0.125,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-5.1",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
 		{
 			"id": "gpt-5",
 			"provider": "openai",
@@ -283,6 +388,21 @@
 			"targets": ["rust", "typescript"],
 			"source": "https://platform.claude.com/docs/en/about-claude/pricing"
 		},
+		{
+			"id": "claude-opus-5-5",
+			"provider": "anthropic",
+			"inputPer1m": 4.0,
+			"outputPer1m": 20.0,
+			"averagePer1m": 12.0,
+			"cachedInputPer1m": 0.2,
+			"cacheWritePer1m": 5.0,
+			"cacheWrite1hPer1m": 8.0,
+			"cachedInputBasis": "published",
+			"platformKey": "claude-opus-5-5",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://platform.claude.com/docs/en/about-claude/pricing"
+		},
     {
       "id": "claude-opus-5",
       "provider": "anthropic",
@@ -339,6 +459,21 @@
 			"cacheWrite1hPer1m": 10.0,
 			"cachedInputBasis": "published",
 			"platformKey": "claude-opus-4-6",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://platform.claude.com/docs/en/about-claude/pricing"
+		},
+		{
+			"id": "claude-opus-4-5",
+			"provider": "anthropic",
+			"inputPer1m": 5.0,
+			"outputPer1m": 25.0,
+			"averagePer1m": 15.0,
+			"cachedInputPer1m": 0.5,
+			"cacheWritePer1m": 6.25,
+			"cacheWrite1hPer1m": 10.0,
+			"cachedInputBasis": "published",
+			"platformKey": "claude-opus-4-5",
 			"legacy": false,
 			"targets": ["rust", "typescript"],
 			"source": "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -449,6 +584,36 @@
 			"source": "https://ai.google.dev/gemini-api/docs/pricing"
 		},
 		{
+			"id": "gemini-3-flash",
+			"provider": "google",
+			"inputPer1m": 0.5,
+			"outputPer1m": 3.0,
+			"averagePer1m": 1.75,
+			"cachedInputPer1m": 0.05,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gemini-3-flash",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://ai.google.dev/gemini-api/docs/pricing"
+		},
+		{
+			"id": "gemini-2.0-flash",
+			"provider": "google",
+			"inputPer1m": 0.15,
+			"outputPer1m": 0.6,
+			"averagePer1m": 0.375,
+			"cachedInputPer1m": null,
+			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": null,
+			"platformKey": "gemini-2.0-flash",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+		},
+		{
 			"id": "gemini-2.5-pro",
 			"provider": "google",
 			"inputPer1m": 1.25,
@@ -541,9 +706,9 @@
 		{
 			"id": "openai/gpt-oss-120b",
 			"provider": "groq",
-			"inputPer1m": 0.15,
-			"outputPer1m": 0.6,
-			"averagePer1m": 0.375,
+			"inputPer1m": 0.33,
+			"outputPer1m": 0.71,
+			"averagePer1m": 0.52,
 			"cachedInputPer1m": null,
 			"cacheWritePer1m": null,
 			"cacheWrite1hPer1m": null,
@@ -556,9 +721,9 @@
 		{
 			"id": "openai/gpt-oss-20b",
 			"provider": "groq",
-			"inputPer1m": 0.075,
-			"outputPer1m": 0.3,
-			"averagePer1m": 0.1875,
+			"inputPer1m": 0.17,
+			"outputPer1m": 0.36,
+			"averagePer1m": 0.265,
 			"cachedInputPer1m": null,
 			"cacheWritePer1m": null,
 			"cacheWrite1hPer1m": null,
@@ -1244,66 +1409,6 @@
 			"source": "platform-legacy-table"
 		},
 		{
-			"id": "gpt-5.1",
-			"provider": "legacy",
-			"inputPer1m": 1.25,
-			"outputPer1m": 10.0,
-			"averagePer1m": 4.75,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gpt-5.1",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
-			"id": "gpt-5.4",
-			"provider": "legacy",
-			"inputPer1m": 1.25,
-			"outputPer1m": 10.0,
-			"averagePer1m": 4.75,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gpt-5.4",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
-			"id": "gpt-5.4-mini",
-			"provider": "legacy",
-			"inputPer1m": 0.25,
-			"outputPer1m": 2.0,
-			"averagePer1m": 0.95,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gpt-5.4-mini",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
-			"id": "gpt-5.4-nano",
-			"provider": "legacy",
-			"inputPer1m": 0.05,
-			"outputPer1m": 0.4,
-			"averagePer1m": 0.19,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gpt-5.4-nano",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
 			"id": "claude-3-haiku",
 			"provider": "legacy",
 			"inputPer1m": 0.25,
@@ -1679,21 +1784,6 @@
 			"source": "platform-legacy-table"
 		},
 		{
-			"id": "gemini-2.0-flash",
-			"provider": "legacy",
-			"inputPer1m": 0.075,
-			"outputPer1m": 0.3,
-			"averagePer1m": 0.1875,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gemini-2.0-flash",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
 			"id": "gemini-2.0-flash-exp",
 			"provider": "legacy",
 			"inputPer1m": 0.0,
@@ -1704,21 +1794,6 @@
 			"cacheWrite1hPer1m": null,
 			"cachedInputBasis": null,
 			"platformKey": "gemini-2.0-flash-exp",
-			"legacy": true,
-			"targets": ["typescript"],
-			"source": "platform-legacy-table"
-		},
-		{
-			"id": "gemini-3-flash",
-			"provider": "legacy",
-			"inputPer1m": 0.5,
-			"outputPer1m": 3.0,
-			"averagePer1m": 1.75,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
-			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
-			"platformKey": "gemini-3-flash",
 			"legacy": true,
 			"targets": ["typescript"],
 			"source": "platform-legacy-table"
@@ -2435,6 +2510,10 @@
       "target": "gpt-5.6-sol"
     },
     {
+      "alias": "gemini-3-flash-preview",
+      "target": "gemini-3-flash"
+    },
+    {
       "alias": "daybreak-blue-latest",
       "target": "gpt-5.6-sol"
     },
@@ -2444,6 +2523,33 @@
     }
   ],
 	"longContext": [
+		{
+			"id": "gpt-6.1-sol",
+			"thresholdInputTokens": 272000,
+			"inputPer1m": 4.0,
+			"outputPer1m": 15.0,
+			"cachedInputPer1m": 0.2,
+			"cacheWritePer1m": 5.0,
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.5",
+			"thresholdInputTokens": 272000,
+			"inputPer1m": 10.0,
+			"outputPer1m": 45.0,
+			"cachedInputPer1m": 1.0,
+			"cacheWritePer1m": 0.0,
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-5.4",
+			"thresholdInputTokens": 272000,
+			"inputPer1m": 5.0,
+			"outputPer1m": 22.5,
+			"cachedInputPer1m": 0.5,
+			"cacheWritePer1m": 0.0,
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
     {
       "id": "gpt-5.6-luna",
       "thresholdInputTokens": 272000,

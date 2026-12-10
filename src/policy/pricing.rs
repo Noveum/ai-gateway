@@ -609,8 +609,8 @@ fn warn_missing_dimension(model: &str, canonical_id: &str, dim: BillableDimensio
 
 /// Whether canonical id `m` is `id` itself or a dated snapshot that extends it
 /// at a version boundary (`gpt-4o-2024-11-20` is a snapshot of `gpt-4o`, but
-/// `gpt-4oxyz` is not a snapshot of `gpt-4o`). The one matching rule shared by
-/// the base table and the long-context tier table, so the two cannot drift.
+/// `gpt-4oxyz` is not a snapshot of `gpt-4o`). Long-context tiers are keyed to
+/// the base row [`match_row`] selects, so a tier and its base cannot drift.
 fn is_family(m: &str, id: &str) -> bool {
     m == id
         || (m.len() > id.len()
@@ -694,8 +694,10 @@ fn resolve_rates_at(model: &str, input_tokens: u32, at: DateTime<Utc>) -> Option
     let m = canonical(model);
     let row = match_row(&m)?;
 
+    // The tier must belong to the row that priced the request: `gpt-5.4-mini`
+    // extends `gpt-5.4` at a version boundary, but has its own row and no tier.
     for tier in catalog::LONG_CONTEXT_ROWS {
-        if is_family(&m, tier.id) && input_tokens > tier.threshold_input_tokens {
+        if tier.id == row.id && input_tokens > tier.threshold_input_tokens {
             return Some(RateCard {
                 input_per_1m: tier.input_per_1m,
                 output_per_1m: tier.output_per_1m,
@@ -2083,6 +2085,129 @@ mod tests {
                 (c - expected).abs() < 1e-9,
                 "{model}: estimated {c}, expected {expected}"
             );
+        }
+    }
+
+    #[test]
+    fn models_the_platform_pays_for_price_from_their_own_rows() {
+        type Rates = (f64, f64, Option<f64>, Option<f64>, Option<f64>);
+        let cases: [(&str, Rates); 13] = [
+            ("gpt-6.1-sol", (2.00, 10.00, Some(0.10), Some(2.50), None)),
+            ("gpt-5.5", (5.00, 30.00, Some(0.50), Some(0.0), None)),
+            ("gpt-5.4", (2.50, 15.00, Some(0.25), Some(0.0), None)),
+            ("gpt-5.4-mini", (0.75, 4.50, Some(0.075), Some(0.0), None)),
+            ("gpt-5.4-nano", (0.20, 1.25, Some(0.02), Some(0.0), None)),
+            ("gpt-5.2", (1.75, 14.00, Some(0.175), Some(0.0), None)),
+            ("gpt-5.1", (1.25, 10.00, Some(0.125), Some(0.0), None)),
+            (
+                "claude-opus-4-5",
+                (5.00, 25.00, Some(0.50), Some(6.25), Some(10.00)),
+            ),
+            (
+                "claude-opus-5-5",
+                (4.00, 20.00, Some(0.20), Some(5.00), Some(8.00)),
+            ),
+            ("openai/gpt-oss-120b", (0.33, 0.71, None, None, None)),
+            ("openai/gpt-oss-20b", (0.17, 0.36, None, None, None)),
+            ("gemini-2.0-flash", (0.15, 0.60, None, Some(0.0), None)),
+            ("gemini-3-flash", (0.50, 3.00, Some(0.05), Some(0.0), None)),
+        ];
+        for (model, expected) in cases {
+            let r = rates_at(model, 0, at("2026-12-10T00:00:00Z"))
+                .unwrap_or_else(|| panic!("{model} must be catalogued"));
+            assert_eq!(
+                (
+                    r.input_per_1m,
+                    r.output_per_1m,
+                    r.cached_input_per_1m,
+                    r.cache_write_per_1m,
+                    r.cache_write_1h_per_1m,
+                ),
+                expected,
+                "{model} rates"
+            );
+            assert!(
+                !price_for_context(model, 0).is_assumed(),
+                "{model} must not take the unknown-model assumption"
+            );
+        }
+
+        let sol = estimate_cost("gpt-6.1-sol", 100_000, 10_000);
+        assert!((sol - 0.30).abs() < 1e-12, "gpt-6.1-sol cost {sol}");
+        let opus = estimate_cost("claude-opus-5-5", 100_000, 10_000);
+        assert!((opus - 0.60).abs() < 1e-12, "claude-opus-5-5 cost {opus}");
+    }
+
+    #[test]
+    fn new_openai_long_context_tiers_switch_only_above_272k() {
+        type Rates = (f64, Option<f64>, Option<f64>, f64);
+        let cases: [(&str, Rates, Rates); 3] = [
+            (
+                "gpt-6.1-sol",
+                (2.00, Some(0.10), Some(2.50), 10.00),
+                (4.00, Some(0.20), Some(5.00), 15.00),
+            ),
+            (
+                "gpt-5.5",
+                (5.00, Some(0.50), Some(0.0), 30.00),
+                (10.00, Some(1.00), Some(0.0), 45.00),
+            ),
+            (
+                "gpt-5.4",
+                (2.50, Some(0.25), Some(0.0), 15.00),
+                (5.00, Some(0.50), Some(0.0), 22.50),
+            ),
+        ];
+        for (model, short, long) in cases {
+            for (input_tokens, expected) in [(272_000, short), (272_001, long)] {
+                let r = rates_at(model, input_tokens, at("2026-12-10T00:00:00Z")).unwrap();
+                assert_eq!(
+                    (
+                        r.input_per_1m,
+                        r.cached_input_per_1m,
+                        r.cache_write_per_1m,
+                        r.output_per_1m,
+                    ),
+                    expected,
+                    "{model} at {input_tokens} input tokens"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_long_context_tier_never_reprices_a_sibling_with_its_own_row() {
+        for (model, input, output) in [("gpt-5.4-mini", 0.75, 4.50), ("gpt-5.4-nano", 0.20, 1.25)] {
+            let r = rates_at(model, 300_000, at("2026-12-10T00:00:00Z")).unwrap();
+            assert_eq!(
+                (r.input_per_1m, r.output_per_1m),
+                (input, output),
+                "{model} must keep its own rates above 272K"
+            );
+        }
+        let snapshot = rates_at("gpt-5.4-2026-03-05", 300_000, at("2026-12-10T00:00:00Z")).unwrap();
+        assert_eq!(
+            (snapshot.input_per_1m, snapshot.output_per_1m),
+            (5.00, 22.50),
+            "a dated gpt-5.4 snapshot still takes the gpt-5.4 tier"
+        );
+    }
+
+    #[test]
+    fn preview_aliases_and_versioned_ids_price_as_their_base_rows() {
+        let t = at("2026-12-10T00:00:00Z");
+        for (requested, catalogued) in [
+            ("gemini-3-flash-preview", "gemini-3-flash"),
+            ("Gemini-3-Flash-Preview", "gemini-3-flash"),
+            ("claude-opus-4-5@20251101", "claude-opus-4-5"),
+            ("claude-opus-5-5@20261001", "claude-opus-5-5"),
+        ] {
+            assert_eq!(
+                rates_at(requested, 0, t),
+                rates_at(catalogued, 0, t),
+                "{requested} must price as {catalogued}"
+            );
+            assert!(!price_for_context(requested, 0).is_assumed(), "{requested}");
         }
     }
 
