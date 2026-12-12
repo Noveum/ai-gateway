@@ -55,7 +55,7 @@ request:
       "provider_latency": 400,
       "tokens": {"input": 12, "output": 4, "total": 16},
       "cost": 0.0000042,
-      "pricing_version": "2026.08.23",
+      "pricing_version": "2026.12.10",
       "status": "success",
       "path": "/v1/chat/completions",
       "method": "POST",
