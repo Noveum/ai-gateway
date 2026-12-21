@@ -17,7 +17,7 @@
 
 /// The rate card these rows came from. Recorded on every usage and
 /// reservation record so a billed amount can be traced back to it.
-pub const CATALOG_VERSION: &str = "2026.12.10";
+pub const CATALOG_VERSION: &str = "2026.12.21";
 
 /// One model's published rates.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -448,7 +448,7 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         provider: "groq",
         input_per_1m: 0.33,
         output_per_1m: 0.71,
-        cached_input_per_1m: None,
+        cached_input_per_1m: Some(0.17),
         cache_write_per_1m: None,
         cache_write_1h_per_1m: None,
     },
@@ -457,7 +457,7 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         provider: "groq",
         input_per_1m: 0.17,
         output_per_1m: 0.36,
-        cached_input_per_1m: None,
+        cached_input_per_1m: Some(0.09),
         cache_write_per_1m: None,
         cache_write_1h_per_1m: None,
     },
@@ -755,6 +755,7 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
 pub const MODEL_ALIASES: &[(&str, &str)] = &[
     ("gpt-5.6", "gpt-5.6-sol"),
     ("gemini-3-flash-preview", "gemini-3-flash"),
+    ("gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite"),
     ("daybreak-blue-latest", "gpt-5.6-sol"),
     ("daybreak-red-latest", "gpt-5.6-cyber"),
 ];
