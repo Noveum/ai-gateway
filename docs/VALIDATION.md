@@ -26,6 +26,7 @@ reviewed SHA and contains no credentials or local environment files.
 cargo test --locked --lib
 cargo test --locked --bin noveum-ai-gateway runtime_uses_the_configured_worker_thread_count
 cargo test --locked --test novaguard_platform
+cargo test --locked --test platform_policy_fixtures
 cargo test --locked --test policy_integration
 cargo test --locked --test run_integration_tests streaming_smoke_
 cargo test --locked --test run_integration_tests request_body_can_select_

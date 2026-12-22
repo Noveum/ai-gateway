@@ -1,0 +1,1590 @@
+{
+	"accepted": [
+		{
+			"policy": {
+				"name": "regex",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{
+							"name": "pattern",
+							"regex": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+							"flags": ""
+						}
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "ssn 123-45-6789" },
+				"allowed": { "model": "gpt-4o", "text": "nothing to see" }
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with every supported flag",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{ "name": "pattern", "regex": "^top secret$", "flags": "ims" }
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "first line\nTOP SECRET" },
+				"allowed": { "model": "gpt-4o", "text": "top secrets" }
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with the verbose flag",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{
+							"name": "pattern",
+							"regex": "top \\s secret # a comment",
+							"flags": "x"
+						}
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "top secret" },
+				"allowed": { "model": "gpt-4o", "text": "topsecret" }
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with a repeated flag",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [{ "name": "pattern", "regex": "secret", "flags": "ii" }],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with inline flags and a named group",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{ "name": "pattern", "regex": "(?i)(?P<word>secret)", "flags": "" }
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with a class intersection",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{ "name": "pattern", "regex": "[a-z&&[^aeiou]]{3}", "flags": "" }
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "regex with a large ascii repetition",
+				"type": "REGEX_MATCH",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"patterns": [
+						{ "name": "pattern", "regex": "[a-z0-9]{1000}", "flags": "" }
+					],
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]",
+					"regexTimeoutMs": 50
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "banned substrings",
+				"type": "BANNED_SUBSTRINGS",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"words": ["project_atlas"],
+					"caseInsensitive": true,
+					"action": "BLOCK",
+					"redactWith": "[REDACTED]"
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "about PROJECT_ATLAS" },
+				"allowed": { "model": "gpt-4o", "text": "about something else" }
+			}
+		},
+		{
+			"policy": {
+				"name": "model allowlist",
+				"type": "MODEL_ALLOWLIST",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "allowed": ["gpt-4*"], "action": "BLOCK" }
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "o1-preview", "text": "hello" },
+				"allowed": { "model": "gpt-4o", "text": "hello" }
+			}
+		},
+		{
+			"policy": {
+				"name": "model denylist",
+				"type": "MODEL_ALLOWLIST",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "denied": ["o1-preview"], "action": "BLOCK" }
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "o1-preview", "text": "hello" },
+				"allowed": { "model": "gpt-4o", "text": "hello" }
+			}
+		},
+		{
+			"policy": {
+				"name": "model denylist with an empty allowlist",
+				"type": "MODEL_ALLOWLIST",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "allowed": [], "denied": ["o1-preview"], "action": "BLOCK" }
+			}
+		},
+		{
+			"policy": {
+				"name": "token length cap",
+				"type": "TOKEN_LENGTH_CAP",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "phase": "input", "maxTokens": 5, "action": "BLOCK" }
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": {
+					"model": "gpt-4o",
+					"text": "this sentence is quite clearly longer than five tokens"
+				},
+				"allowed": { "model": "gpt-4o", "text": "short" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"$schema": "https://json-schema.org/draft/2020-12/schema",
+						"$id": "https://example.com/person.schema.json",
+						"type": "object",
+						"required": ["status"],
+						"properties": { "status": { "$ref": "#/$defs/status" } },
+						"$defs": {
+							"status": { "type": "string", "pattern": "^(ok|error)$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "{\"status\":\"maybe\"}" },
+				"allowed": { "model": "gpt-4o", "text": "{\"status\":\"ok\"}" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema without a dialect",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "type": "object", "required": ["status"] },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "not json" },
+				"allowed": { "model": "gpt-4o", "text": "{\"status\":\"ok\"}" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema draft-07",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"$schema": "http://json-schema.org/draft-07/schema#",
+						"type": "object",
+						"properties": { "a": { "$ref": "#/definitions/a" } },
+						"definitions": { "a": { "type": "string" } }
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a bounded word pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"required": ["username"],
+						"properties": {
+							"username": { "type": "string", "pattern": "^\\w{3,30}$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "{\"username\":\"a\"}" },
+				"allowed": { "model": "gpt-4o", "text": "{\"username\":\"user_1\"}" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a long word pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "type": "string", "pattern": "^\\w{1,100}$" },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a long text pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "type": "string", "pattern": "^.{1,5000}$" },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with eight long text fields",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"properties": {
+							"field_1": { "type": "string", "pattern": "^.{1,5000}$" },
+							"field_2": { "type": "string", "pattern": "^.{1,4900}$" },
+							"field_3": { "type": "string", "pattern": "^.{1,4800}$" },
+							"field_4": { "type": "string", "pattern": "^.{1,4700}$" },
+							"field_5": { "type": "string", "pattern": "^.{1,4600}$" },
+							"field_6": { "type": "string", "pattern": "^.{1,4500}$" },
+							"field_7": { "type": "string", "pattern": "^.{1,4400}$" },
+							"field_8": { "type": "string", "pattern": "^.{1,4300}$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a lookahead pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"required": ["username"],
+						"properties": {
+							"username": { "type": "string", "pattern": "^(?!admin).+$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "{\"username\":\"admin1\"}" },
+				"allowed": { "model": "gpt-4o", "text": "{\"username\":\"user_1\"}" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with several lookaheads",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "string",
+						"pattern": "^(?=.*[A-Z])(?=.*\\d).{8,}$"
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a lookahead and escaped punctuation",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "string",
+						"pattern": "^(?=.*[A-Z])(?=.*[\\!\\@\\#$]).{8,}$"
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with an anchor",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"$ref": "#a",
+						"$defs": { "x": { "$anchor": "a", "type": "string" } }
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a property named $ref",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "properties": { "$ref": { "type": "string" } } },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "empty json schema",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "pii entity",
+				"type": "PII_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"entities": ["US_SSN"],
+					"action": "BLOCK",
+					"maskChar": "*"
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "My SSN is 123-45-6789" },
+				"allowed": { "model": "gpt-4o", "text": "Summarize this meeting" }
+			}
+		},
+		{
+			"policy": {
+				"name": "every pii entity",
+				"type": "PII_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"entities": [
+						"EMAIL_ADDRESS",
+						"US_SSN",
+						"CREDIT_CARD_NUMBER",
+						"PHONE_NUMBER",
+						"IP_ADDRESS",
+						"IBAN_CODE",
+						"US_PASSPORT"
+					],
+					"action": "BLOCK",
+					"maskChar": "*"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "pii without a list",
+				"type": "PII_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "phase": "input", "action": "MASK", "maskChar": "*" }
+			}
+		},
+		{
+			"policy": {
+				"name": "secret detector",
+				"type": "SECRETS_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"detectors": ["aws_access_key"],
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "input",
+				"blocked": { "model": "gpt-4o", "text": "key AKIAIOSFODNN7EXAMPLE" },
+				"allowed": { "model": "gpt-4o", "text": "no key here" }
+			}
+		},
+		{
+			"policy": {
+				"name": "every secret detector",
+				"type": "SECRETS_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "input",
+					"detectors": [
+						"aws_access_key",
+						"github_pat",
+						"github_oauth",
+						"gitlab_pat",
+						"slack_token",
+						"stripe_secret",
+						"openai_key",
+						"anthropic_key",
+						"google_api_key",
+						"jwt",
+						"private_key_pem",
+						"basic_auth_url"
+					],
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "secrets with an empty list",
+				"type": "SECRETS_DETECTION",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": { "phase": "input", "detectors": [], "action": "BLOCK" }
+			}
+		}
+	],
+	"engine_only": [
+		{
+			"name": "lowercase pii entity",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["us_ssn"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "uppercase secret detector",
+			"type": "SECRETS_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"detectors": ["AWS_ACCESS_KEY"],
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "regex close to the compiled size limit",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "\\w{20}", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "json schema with a lookbehind pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "type": "string", "pattern": "(?<=a)b" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a backreference pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "type": "string", "pattern": "(a)\\1" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a nested class pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^[[:alpha:]]+$" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema draft 2019-09",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"$schema": "https://json-schema.org/draft/2019-09/schema",
+					"type": "object"
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a nested $id",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"properties": {
+						"a": { "$id": "https://example.com/a", "type": "string" }
+					}
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		}
+	],
+	"refused": [
+		{
+			"name": "regex flag g",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "a", "flags": "g" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex flag gi",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "a", "flags": "gi" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex flag u",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "a", "flags": "u" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex flag y",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "a", "flags": "y" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex flag I",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "a", "flags": "I" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex lookahead",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "foo(?=bar)", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex negative lookahead",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "^(?!admin)", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex lookbehind",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [
+					{ "name": "pattern", "regex": "(?<=foo)bar", "flags": "" }
+				],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex negative lookbehind",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [
+					{ "name": "pattern", "regex": "(?<!foo)bar", "flags": "" }
+				],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex backreference",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "(a)\\1", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex named backreference",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [
+					{ "name": "pattern", "regex": "(?<a>x)\\k<a>", "flags": "" }
+				],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex unclosed group",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "(", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex unclosed class",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "[a-z", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex nested unclosed class",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "[[a]", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex dangling repetition",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "*a", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex unescaped brace",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "{\"key\"", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex octal escape",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "\\012", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex quoted literal",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "\\Qa.b\\E", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex over the compiled size limit",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "\\w{1000}", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex just over the compiled size limit",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [{ "name": "pattern", "regex": "\\w{25}", "flags": "" }],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "regex without patterns",
+			"type": "REGEX_MATCH",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"patterns": [],
+				"action": "BLOCK",
+				"redactWith": "[REDACTED]",
+				"regexTimeoutMs": 50
+			}
+		},
+		{
+			"name": "banned substrings without words",
+			"type": "BANNED_SUBSTRINGS",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"words": [],
+				"caseInsensitive": true,
+				"action": "BLOCK",
+				"redactWith": "x"
+			}
+		},
+		{
+			"name": "model allowlist without lists",
+			"type": "MODEL_ALLOWLIST",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": { "action": "BLOCK" }
+		},
+		{
+			"name": "model allowlist with an empty allowed list",
+			"type": "MODEL_ALLOWLIST",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": { "allowed": [], "action": "BLOCK" }
+		},
+		{
+			"name": "model allowlist with an empty denied list",
+			"type": "MODEL_ALLOWLIST",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": { "denied": [], "action": "BLOCK" }
+		},
+		{
+			"name": "model allowlist with two empty lists",
+			"type": "MODEL_ALLOWLIST",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": { "allowed": [], "denied": [], "action": "BLOCK" }
+		},
+		{
+			"name": "token length cap of zero",
+			"type": "TOKEN_LENGTH_CAP",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": { "phase": "input", "maxTokens": 0, "action": "BLOCK" }
+		},
+		{
+			"name": "json schema with an unknown type",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "type": "not_a_type" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an unknown nested type",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "properties": { "a": { "type": "str" } } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with required as a string",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "required": "a" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an external ref",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "$ref": "https://example.com/schema.json" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a nested external ref",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "properties": { "a": { "$ref": "other.json#/$defs/a" } } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an unresolved local ref",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "properties": { "a": { "$ref": "#/$defs/missing" } } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an invalid pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"properties": { "a": { "type": "string", "pattern": "(" } }
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an unclosed pattern key",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "patternProperties": { "(": { "type": "string" } } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a doubled repetition",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "a**" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an empty class pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "[]" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a bell escape pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "\\a" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated empty group",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?:){2,}" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated empty flag group",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?i:)?" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?=a)*" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated group around a lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?:(?=a))?b" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a lookahead and escaped angle brackets",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "[\\<\\>](?=a)" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a range that ends in an open bracket",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "[A-[]" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an oversized pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^.{1,20000}$" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an oversized lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^(?=.{1,20000}$)a" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema draft-07 with an anchor",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"$schema": "http://json-schema.org/draft-07/schema#",
+					"$ref": "#a",
+					"definitions": { "x": { "$anchor": "a" } }
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an anchor under a legacy keyword",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "$ref": "#a", "dependencies": { "x": { "$anchor": "a" } } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an unescaped space in a ref",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "$ref": "#/$defs/a b", "$defs": { "a b": {} } },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an $id that is not a uri",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "$id": "not a uri" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an unknown dialect",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"$schema": "https://example.com/dialect",
+					"type": "object"
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "pii entity EMAIL",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["EMAIL"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "pii entity PHONE",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["PHONE"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "pii entity CREDIT_CARD",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["CREDIT_CARD"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "pii entity PERSON",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["PERSON"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "pii with one unknown entity",
+			"type": "PII_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"entities": ["US_SSN", "EMAIL"],
+				"action": "BLOCK",
+				"maskChar": "*"
+			}
+		},
+		{
+			"name": "secret detector aws_key",
+			"type": "SECRETS_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"detectors": ["aws_key"],
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "secret detector github_token",
+			"type": "SECRETS_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"detectors": ["github_token"],
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "secrets with one unknown detector",
+			"type": "SECRETS_DETECTION",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "input",
+				"detectors": ["jwt", "aws_key"],
+				"action": "BLOCK"
+			}
+		}
+	]
+}
