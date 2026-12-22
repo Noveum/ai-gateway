@@ -17,7 +17,7 @@
 
 /// The rate card these rows came from. Recorded on every usage and
 /// reservation record so a billed amount can be traced back to it.
-pub const CATALOG_VERSION: &str = "2026.12.21";
+pub const CATALOG_VERSION: &str = "2026.12.22";
 
 /// One model's published rates.
 #[derive(Debug, Clone, Copy, PartialEq)]
