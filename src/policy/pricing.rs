@@ -2121,8 +2121,8 @@ mod tests {
                 "claude-opus-5-5",
                 (4.00, 20.00, Some(0.20), Some(5.00), Some(8.00)),
             ),
-            ("openai/gpt-oss-120b", (0.33, 0.71, None, None, None)),
-            ("openai/gpt-oss-20b", (0.17, 0.36, None, None, None)),
+            ("openai/gpt-oss-120b", (0.33, 0.71, Some(0.17), None, None)),
+            ("openai/gpt-oss-20b", (0.17, 0.36, Some(0.09), None, None)),
             ("gemini-3-flash", (0.50, 3.00, Some(0.05), Some(0.0), None)),
         ];
         for (model, expected) in cases {

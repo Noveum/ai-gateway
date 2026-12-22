@@ -724,14 +724,14 @@
 			"inputPer1m": 0.33,
 			"outputPer1m": 0.71,
 			"averagePer1m": 0.52,
-			"cachedInputPer1m": null,
+			"cachedInputPer1m": 0.17,
 			"cacheWritePer1m": null,
 			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
+			"cachedInputBasis": "published",
 			"platformKey": "gpt-oss-120b",
 			"legacy": false,
 			"targets": ["rust", "typescript"],
-			"source": "https://groq.com/pricing"
+			"source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
 		},
 		{
 			"id": "openai/gpt-oss-20b",
@@ -739,14 +739,14 @@
 			"inputPer1m": 0.17,
 			"outputPer1m": 0.36,
 			"averagePer1m": 0.265,
-			"cachedInputPer1m": null,
+			"cachedInputPer1m": 0.09,
 			"cacheWritePer1m": null,
 			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
+			"cachedInputBasis": "published",
 			"platformKey": "gpt-oss-20b",
 			"legacy": false,
 			"targets": ["rust", "typescript"],
-			"source": "https://groq.com/pricing"
+			"source": "https://console.groq.com/docs/model/openai/gpt-oss-20b"
 		},
 		{
 			"id": "mistral-large-latest",
@@ -1830,18 +1830,18 @@
 		},
 		{
 			"id": "gemini-3.1-flash-lite",
-			"provider": "legacy",
-			"inputPer1m": 0.1,
-			"outputPer1m": 0.4,
-			"averagePer1m": 0.22,
-			"cachedInputPer1m": null,
-			"cacheWritePer1m": null,
+			"provider": "google",
+			"inputPer1m": 0.25,
+			"outputPer1m": 1.5,
+			"averagePer1m": 0.875,
+			"cachedInputPer1m": 0.025,
+			"cacheWritePer1m": 0.0,
 			"cacheWrite1hPer1m": null,
-			"cachedInputBasis": null,
+			"cachedInputBasis": "published",
 			"platformKey": "gemini-3.1-flash-lite",
-			"legacy": true,
+			"legacy": false,
 			"targets": ["typescript"],
-			"source": "platform-legacy-table"
+			"source": "https://ai.google.dev/gemini-api/docs/pricing"
 		},
 		{
 			"id": "command",
@@ -2527,6 +2527,10 @@
     {
       "alias": "gemini-3-flash-preview",
       "target": "gemini-3-flash"
+    },
+    {
+      "alias": "gemini-3.1-flash-lite-preview",
+      "target": "gemini-3.1-flash-lite"
     },
     {
       "alias": "daybreak-blue-latest",
