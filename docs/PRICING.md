@@ -62,8 +62,11 @@ Lookup lowercases the model ID and applies these rules:
    match `gpt-4o`, while `gpt-4oxyz` cannot.
 
 The current exact aliases are `gpt-5.6` and `daybreak-blue-latest` to
-`gpt-5.6-sol`, `daybreak-red-latest` to `gpt-5.6-cyber`, and
-`gemini-3-flash-preview` to `gemini-3-flash`.
+`gpt-5.6-sol`, `daybreak-red-latest` to `gpt-5.6-cyber`,
+`gemini-3-flash-preview` to `gemini-3-flash`, and
+`gemini-3.1-flash-lite-preview` to `gemini-3.1-flash-lite`. The last target is
+a platform-only row, so the gateway still prices that id at the unknown-model
+maximum.
 
 Lookup does not strip routing prefixes such as `models/`, `vertex_ai/` or
 `groq/`: the gateway prices the model id it sends to the provider, and some

@@ -32,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Pricing catalog `2026.12.21`: adds Groq's published cached input rates for
+  `openai/gpt-oss-120b` (0.17) and `openai/gpt-oss-20b` (0.09), so a cached
+  prompt token no longer prices at the full input rate; adds the
+  `gemini-3.1-flash-lite-preview` alias and replaces the platform-only
+  `gemini-3.1-flash-lite` legacy row with Google's published rates. Both match
+  the platform table.
 - Pricing catalog `2026.12.10`: adds `gpt-6.1-sol`, `gpt-5.5` and `gpt-5.2`;
   promotes `gpt-5.1`, the `gpt-5.4` family and `gemini-3-flash` from
   platform-only legacy rows to gateway-priced rows at their current rates;
