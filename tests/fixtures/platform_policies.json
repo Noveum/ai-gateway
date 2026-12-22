@@ -339,6 +339,131 @@
 		},
 		{
 			"policy": {
+				"name": "json schema with a long word pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "type": "string", "pattern": "^\\w{1,100}$" },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a long text pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": { "type": "string", "pattern": "^.{1,5000}$" },
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with eight long text fields",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"properties": {
+							"field_1": { "type": "string", "pattern": "^.{1,5000}$" },
+							"field_2": { "type": "string", "pattern": "^.{1,4900}$" },
+							"field_3": { "type": "string", "pattern": "^.{1,4800}$" },
+							"field_4": { "type": "string", "pattern": "^.{1,4700}$" },
+							"field_5": { "type": "string", "pattern": "^.{1,4600}$" },
+							"field_6": { "type": "string", "pattern": "^.{1,4500}$" },
+							"field_7": { "type": "string", "pattern": "^.{1,4400}$" },
+							"field_8": { "type": "string", "pattern": "^.{1,4300}$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a lookahead pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"required": ["username"],
+						"properties": {
+							"username": { "type": "string", "pattern": "^(?!admin).+$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "{\"username\":\"admin1\"}" },
+				"allowed": { "model": "gpt-4o", "text": "{\"username\":\"user_1\"}" }
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with several lookaheads",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "string",
+						"pattern": "^(?=.*[A-Z])(?=.*\\d).{8,}$"
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
+				"name": "json schema with a lookahead and escaped punctuation",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "string",
+						"pattern": "^(?=.*[A-Z])(?=.*[\\!\\@\\#$]).{8,}$"
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			}
+		},
+		{
+			"policy": {
 				"name": "json schema with an anchor",
 				"type": "JSON_SCHEMA",
 				"mode": "ENFORCE",
@@ -548,7 +673,7 @@
 			}
 		},
 		{
-			"name": "json schema with a lookahead pattern",
+			"name": "json schema with a lookbehind pattern",
 			"type": "JSON_SCHEMA",
 			"mode": "ENFORCE",
 			"enabled": true,
@@ -556,11 +681,35 @@
 			"priority": 100,
 			"config": {
 				"phase": "output",
-				"schema": {
-					"properties": {
-						"a": { "type": "string", "pattern": "^(?!admin).*$" }
-					}
-				},
+				"schema": { "type": "string", "pattern": "(?<=a)b" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a backreference pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "type": "string", "pattern": "(a)\\1" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a nested class pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^[[:alpha:]]+$" },
 				"allowMarkdownCodeFences": true,
 				"action": "BLOCK"
 			}
@@ -1135,6 +1284,150 @@
 			"config": {
 				"phase": "output",
 				"schema": { "pattern": "\\a" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated empty group",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?:){2,}" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated empty flag group",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?i:)?" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?=a)*" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a repeated group around a lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "(?:(?=a))?b" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a lookahead and escaped angle brackets",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "[\\<\\>](?=a)" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with a range that ends in an open bracket",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "[A-[]" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an oversized pattern",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^.{1,20000}$" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an oversized lookahead",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "pattern": "^(?=.{1,20000}$)a" },
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema draft-07 with an anchor",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": {
+					"$schema": "http://json-schema.org/draft-07/schema#",
+					"$ref": "#a",
+					"definitions": { "x": { "$anchor": "a" } }
+				},
+				"allowMarkdownCodeFences": true,
+				"action": "BLOCK"
+			}
+		},
+		{
+			"name": "json schema with an anchor under a legacy keyword",
+			"type": "JSON_SCHEMA",
+			"mode": "ENFORCE",
+			"enabled": true,
+			"failClosed": true,
+			"priority": 100,
+			"config": {
+				"phase": "output",
+				"schema": { "$ref": "#a", "dependencies": { "x": { "$anchor": "a" } } },
 				"allowMarkdownCodeFences": true,
 				"action": "BLOCK"
 			}
