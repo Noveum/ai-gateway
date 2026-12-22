@@ -1,11 +1,11 @@
 # Model pricing and Nova Guard cost accounting
 
-The gateway's checked-in pricing catalog is version **`2026.12.22`**. All token
+The gateway's checked-in pricing catalog is version **`2026.12.22.1`**. All token
 rates are USD per 1,000,000 tokens. Nova Guard uses these rates to reserve and
 settle cost-cap usage; they are policy estimates, not a provider invoice.
 
 The complete, reviewable manifest is [`pricing/catalog.json`](../pricing/catalog.json).
-It contains 166 current and legacy base rows, cache rates, long-context tiers,
+It contains 176 current and legacy base rows, cache rates, long-context tiers,
 scheduled changes, tool fees, source links, aliases, and provenance. This guide
 describes the accounting contract and highlights current rows instead of
 duplicating that entire manifest.
@@ -49,7 +49,7 @@ provider-reported charge. For `xai` / `grok`, a supplied
 USD and documents the total as including cache discounts and server-side tools.
 When that field is absent, the gateway falls back to catalog arithmetic. No
 other provider is configured as an authoritative cost source in catalog version
-`2026.12.22`.
+`2026.12.22.1`.
 
 ## Lookup and defensive pricing
 
@@ -74,7 +74,7 @@ because `@` is a version boundary, so `claude-opus-4-5@20251101` prices as
 
 An unknown model is **not free and is not globally rejected**. Nova Guard
 prices it at the maximum input and output rates derived from the compiled Rust
-runtime's base, long-context, and scheduled rows (currently $15/$75 per
+runtime's base, long-context, and scheduled rows (currently $16/$75 per
 million), marks the breakdown as assumed, and emits a deduplicated warning.
 This lets the proxy pass new provider model IDs while preventing an
 unrecognized ID from reserving $0. A `cost_cap` with `failClosed: true` blocks
@@ -183,6 +183,10 @@ for a particular Anthropic account. Verify model availability separately.
 | Model | Catalog note | Input | Output | Cache hit | 5m write | 1h write |
 |---|---|---:|---:|---:|---:|---:|
 | `claude-sonnet-5` | Non-legacy row; no scheduled increase | $2.00 | $10.00 | $0.20 | $2.50 | $4.00 |
+| `claude-sonnet-5-6` | Non-legacy row; `claude-sonnet-5-5` has the same rates | $2.00 | $10.00 | $0.10 | $2.50 | $4.00 |
+| `claude-haiku-5-5` | Non-legacy row; higher rates above 100,000 input tokens | $0.10 | $0.50 | $0.01 | $0.125 | $0.20 |
+| `claude-fable-5-2` | Non-legacy row | $8.00 | $40.00 | $0.20 | $10.00 | $16.00 |
+| `claude-opus-5-6` | Non-legacy row | $4.00 | $20.00 | $0.20 | $5.00 | $8.00 |
 | `claude-opus-5-5` | Non-legacy row | $4.00 | $20.00 | $0.20 | $5.00 | $8.00 |
 | `claude-opus-5` | Non-legacy row | $5.00 | $25.00 | $0.50 | $6.25 | $10.00 |
 | `claude-opus-4-8` | Non-legacy row | $5.00 | $25.00 | $0.50 | $6.25 | $10.00 |
@@ -203,6 +207,10 @@ When total input exceeds the threshold, the whole request uses the tier row:
 | Model | Threshold | Input | Output | Cache hit | Cache write |
 |---|---:|---:|---:|---:|---:|
 | `gpt-6.1-sol` | >272,000 | $4.00 | $15.00 | $0.20 | $5.00 |
+| `gpt-6.3-astra` | >272,000 | $16.00 | $60.00 | $0.80 | $20.00 |
+| `gpt-6.2-sol` | >272,000 | $4.00 | $15.00 | $0.20 | $5.00 |
+| `gpt-6.1-terra` | >272,000 | $2.00 | $7.50 | $0.10 | $2.50 |
+| `claude-haiku-5-5` | >100,000 | $0.50 | $2.50 | $0.05 | $0.625 |
 | `gpt-6-luna` | >272,000 | $0.20 | $0.75 | $0.02 | $0.25 |
 | `gpt-5.5` | >272,000 | $10.00 | $45.00 | $1.00 | $0.00 |
 | `gpt-5.4` | >272,000 | $5.00 | $22.50 | $0.50 | $0.00 |

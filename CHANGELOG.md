@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Perplexity requests now send `X-Pplx-Integration: noveum-ai-gateway` from
   both native and Cloudflare runtimes unless the caller supplies attribution.
+- Pricing catalog `2026.12.22.1`: adds `claude-opus-5-6`, `claude-sonnet-5-6`,
+  `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`,
+  `claude-fable-5-1`, `gpt-6.3-astra`, `gpt-6.2-sol` and `gpt-6.1-terra` at their
+  published rates, with the long-context tiers of the three GPT models and of
+  Claude Haiku 5.5. Several of these ids previously took the price of an older
+  model in the same family. The assumed input rate of an unknown model rises
+  from $15 to $16 with the `gpt-6.3-astra` tier.
 - Pricing catalog `2026.12.22`: adds `gpt-6-luna` at OpenAI's published
   0.10/0.50 with a 0.01 cache hit and a 0.125 cache write, plus its 272K
   long-context tier at 0.20/0.75 with a 0.02 cache hit and a 0.25 cache write,
