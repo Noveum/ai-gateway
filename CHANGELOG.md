@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Perplexity requests now send `X-Pplx-Integration: noveum-ai-gateway` from
   both native and Cloudflare runtimes unless the caller supplies attribution.
+- Pricing catalog `2026.12.22`: adds `gpt-6-luna` at OpenAI's published
+  0.10/0.50 with a 0.01 cache hit and a 0.125 cache write, plus its 272K
+  long-context tier at 0.20/0.75 with a 0.02 cache hit and a 0.25 cache write,
+  so gateway calls to it are priced from the catalog and a fail-closed cost
+  cap no longer refuses them as an unknown model.
 
 ### Changed
 

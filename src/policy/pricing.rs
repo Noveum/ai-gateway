@@ -2154,11 +2154,16 @@ mod tests {
     #[test]
     fn new_openai_long_context_tiers_switch_only_above_272k() {
         type Rates = (f64, Option<f64>, Option<f64>, f64);
-        let cases: [(&str, Rates, Rates); 3] = [
+        let cases: [(&str, Rates, Rates); 4] = [
             (
                 "gpt-6.1-sol",
                 (2.00, Some(0.10), Some(2.50), 10.00),
                 (4.00, Some(0.20), Some(5.00), 15.00),
+            ),
+            (
+                "gpt-6-luna",
+                (0.10, Some(0.01), Some(0.125), 0.50),
+                (0.20, Some(0.02), Some(0.25), 0.75),
             ),
             (
                 "gpt-5.5",

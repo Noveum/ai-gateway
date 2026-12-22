@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.21",
+  "version": "2026.12.22",
 	"units": "USD per 1,000,000 tokens",
 	"notes": [
 		"SINGLE SOURCE OF TRUTH for LLM rates. The gateway's Rust table (src/policy/pricing_catalog.rs) and the platform's TypeScript table (packages/telemetry/src/pricing/generated/index.ts) are hand-maintained copies of these rows. Edit this file first, then mirror the same change into both tables by hand.",
@@ -84,6 +84,21 @@
 			"cacheWrite1hPer1m": null,
 			"cachedInputBasis": "published",
 			"platformKey": "gpt-6.1-sol",
+			"legacy": false,
+			"targets": ["rust", "typescript"],
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-6-luna",
+			"provider": "openai",
+			"inputPer1m": 0.1,
+			"outputPer1m": 0.5,
+			"averagePer1m": 0.3,
+			"cachedInputPer1m": 0.01,
+			"cacheWritePer1m": 0.125,
+			"cacheWrite1hPer1m": null,
+			"cachedInputBasis": "published",
+			"platformKey": "gpt-6-luna",
 			"legacy": false,
 			"targets": ["rust", "typescript"],
 			"source": "https://developers.openai.com/api/docs/pricing"
@@ -2534,6 +2549,15 @@
 			"outputPer1m": 15.0,
 			"cachedInputPer1m": 0.2,
 			"cacheWritePer1m": 5.0,
+			"source": "https://developers.openai.com/api/docs/pricing"
+		},
+		{
+			"id": "gpt-6-luna",
+			"thresholdInputTokens": 272000,
+			"inputPer1m": 0.2,
+			"outputPer1m": 0.75,
+			"cachedInputPer1m": 0.02,
+			"cacheWritePer1m": 0.25,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{

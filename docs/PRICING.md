@@ -1,6 +1,6 @@
 # Model pricing and Nova Guard cost accounting
 
-The gateway's checked-in pricing catalog is version **`2026.12.21`**. All token
+The gateway's checked-in pricing catalog is version **`2026.12.22`**. All token
 rates are USD per 1,000,000 tokens. Nova Guard uses these rates to reserve and
 settle cost-cap usage; they are policy estimates, not a provider invoice.
 
@@ -49,7 +49,7 @@ provider-reported charge. For `xai` / `grok`, a supplied
 USD and documents the total as including cache discounts and server-side tools.
 When that field is absent, the gateway falls back to catalog arithmetic. No
 other provider is configured as an authoritative cost source in catalog version
-`2026.12.21`.
+`2026.12.22`.
 
 ## Lookup and defensive pricing
 
@@ -206,6 +206,7 @@ When total input exceeds the threshold, the whole request uses the tier row:
 | Model | Threshold | Input | Output | Cache hit | Cache write |
 |---|---:|---:|---:|---:|---:|
 | `gpt-6.1-sol` | >272,000 | $4.00 | $15.00 | $0.20 | $5.00 |
+| `gpt-6-luna` | >272,000 | $0.20 | $0.75 | $0.02 | $0.25 |
 | `gpt-5.5` | >272,000 | $10.00 | $45.00 | $1.00 | $0.00 |
 | `gpt-5.4` | >272,000 | $5.00 | $22.50 | $0.50 | $0.00 |
 | `gpt-5.6-luna` | >272,000 | $0.40 | $1.80 | $0.04 | $0.50 |

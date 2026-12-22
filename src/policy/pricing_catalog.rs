@@ -17,7 +17,7 @@
 
 /// The rate card these rows came from. Recorded on every usage and
 /// reservation record so a billed amount can be traced back to it.
-pub const CATALOG_VERSION: &str = "2026.12.21";
+pub const CATALOG_VERSION: &str = "2026.12.22";
 
 /// One model's published rates.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -81,6 +81,15 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         output_per_1m: 10.0,
         cached_input_per_1m: Some(0.1),
         cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-6-luna",
+        provider: "openai",
+        input_per_1m: 0.1,
+        output_per_1m: 0.5,
+        cached_input_per_1m: Some(0.01),
+        cache_write_per_1m: Some(0.125),
         cache_write_1h_per_1m: None,
     },
     CatalogRow {
@@ -780,6 +789,14 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.2),
         cache_write_per_1m: Some(5.0),
+    },
+    LongContextRow {
+        id: "gpt-6-luna",
+        threshold_input_tokens: 272000,
+        input_per_1m: 0.2,
+        output_per_1m: 0.75,
+        cached_input_per_1m: Some(0.02),
+        cache_write_per_1m: Some(0.25),
     },
     LongContextRow {
         id: "gpt-5.5",
