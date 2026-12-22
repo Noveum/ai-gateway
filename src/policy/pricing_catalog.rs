@@ -859,6 +859,7 @@ pub struct LongContextRow {
     pub output_per_1m: f64,
     pub cached_input_per_1m: Option<f64>,
     pub cache_write_per_1m: Option<f64>,
+    pub cache_write_1h_per_1m: Option<f64>,
 }
 
 pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
@@ -869,6 +870,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.2),
         cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-6-luna",
@@ -877,6 +879,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 0.75,
         cached_input_per_1m: Some(0.02),
         cache_write_per_1m: Some(0.25),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-6.3-astra",
@@ -885,6 +888,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 60.0,
         cached_input_per_1m: Some(0.8),
         cache_write_per_1m: Some(20.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-6.2-sol",
@@ -893,6 +897,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.2),
         cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-6.1-terra",
@@ -901,6 +906,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 7.5,
         cached_input_per_1m: Some(0.1),
         cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "claude-haiku-5-5",
@@ -909,6 +915,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 2.5,
         cached_input_per_1m: Some(0.05),
         cache_write_per_1m: Some(0.625),
+        cache_write_1h_per_1m: Some(1.0),
     },
     LongContextRow {
         id: "gpt-5.5",
@@ -917,6 +924,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 45.0,
         cached_input_per_1m: Some(1.0),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.4",
@@ -925,6 +933,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 22.5,
         cached_input_per_1m: Some(0.5),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-luna",
@@ -933,6 +942,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 1.8,
         cached_input_per_1m: Some(0.04),
         cache_write_per_1m: Some(0.5),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-terra",
@@ -941,6 +951,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 18.0,
         cached_input_per_1m: Some(0.4),
         cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-sol",
@@ -949,6 +960,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 30.0,
         cached_input_per_1m: Some(0.8),
         cache_write_per_1m: Some(10.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gemini-2.5-pro",
@@ -957,6 +969,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.25),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "grok-4.3",
@@ -965,6 +978,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 5.0,
         cached_input_per_1m: Some(0.4),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
 ];
 

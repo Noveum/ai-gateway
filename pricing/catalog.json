@@ -2680,6 +2680,7 @@
 			"outputPer1m": 15.0,
 			"cachedInputPer1m": 0.2,
 			"cacheWritePer1m": 5.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2689,6 +2690,7 @@
 			"outputPer1m": 0.75,
 			"cachedInputPer1m": 0.02,
 			"cacheWritePer1m": 0.25,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2698,6 +2700,7 @@
 			"outputPer1m": 60.0,
 			"cachedInputPer1m": 0.8,
 			"cacheWritePer1m": 20.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2707,6 +2710,7 @@
 			"outputPer1m": 15.0,
 			"cachedInputPer1m": 0.2,
 			"cacheWritePer1m": 5.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2716,6 +2720,7 @@
 			"outputPer1m": 7.5,
 			"cachedInputPer1m": 0.1,
 			"cacheWritePer1m": 2.5,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2725,6 +2730,7 @@
 			"outputPer1m": 2.5,
 			"cachedInputPer1m": 0.05,
 			"cacheWritePer1m": 0.625,
+			"cacheWrite1hPer1m": 1.0,
 			"source": "https://platform.claude.com/docs/en/about-claude/pricing"
 		},
 		{
@@ -2734,6 +2740,7 @@
 			"outputPer1m": 45.0,
 			"cachedInputPer1m": 1.0,
 			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
 		{
@@ -2743,6 +2750,7 @@
 			"outputPer1m": 22.5,
 			"cachedInputPer1m": 0.5,
 			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://developers.openai.com/api/docs/pricing"
 		},
     {
@@ -2752,6 +2760,7 @@
       "outputPer1m": 1.8,
       "cachedInputPer1m": 0.04,
       "cacheWritePer1m": 0.5,
+      "cacheWrite1hPer1m": null,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     {
@@ -2761,6 +2770,7 @@
       "outputPer1m": 18.0,
       "cachedInputPer1m": 0.4,
       "cacheWritePer1m": 5.0,
+      "cacheWrite1hPer1m": null,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
     {
@@ -2770,6 +2780,7 @@
       "outputPer1m": 30.0,
       "cachedInputPer1m": 0.8,
       "cacheWritePer1m": 10.0,
+      "cacheWrite1hPer1m": null,
       "source": "https://developers.openai.com/api/docs/pricing"
     },
 		{
@@ -2779,6 +2790,7 @@
 			"outputPer1m": 15.0,
 			"cachedInputPer1m": 0.25,
 			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://ai.google.dev/gemini-api/docs/pricing"
 		},
 		{
@@ -2788,6 +2800,7 @@
 			"outputPer1m": 5.0,
 			"cachedInputPer1m": 0.4,
 			"cacheWritePer1m": 0.0,
+			"cacheWrite1hPer1m": null,
 			"source": "https://docs.x.ai/docs/models"
 		}
 	],

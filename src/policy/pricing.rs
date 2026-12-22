@@ -637,6 +637,7 @@ pub fn anthropic_supports_inference_geo(model: &str) -> bool {
         "claude-fable-5",
         "claude-mythos-5",
         "claude-mythos-preview",
+        "claude-haiku-5-5",
     ]
     .iter()
     .any(|family| is_family(&model, family));
@@ -703,7 +704,7 @@ fn resolve_rates_at(model: &str, input_tokens: u32, at: DateTime<Utc>) -> Option
                 output_per_1m: tier.output_per_1m,
                 cached_input_per_1m: tier.cached_input_per_1m,
                 cache_write_per_1m: tier.cache_write_per_1m,
-                cache_write_1h_per_1m: None,
+                cache_write_1h_per_1m: tier.cache_write_1h_per_1m,
             });
         }
     }
@@ -2216,6 +2217,23 @@ mod tests {
     }
 
     #[test]
+    fn haiku_5_5_hour_long_cache_writes_cost_twice_input_on_both_sides_of_100k() {
+        let t = at("2026-12-22T00:00:00Z");
+        for (input_tokens, hour_write) in [(100_000, 0.20), (100_001, 1.00)] {
+            let r = rates_at("claude-haiku-5-5", input_tokens, t).unwrap();
+            assert_eq!(r.cache_write_1h_per_1m, Some(hour_write));
+        }
+    }
+
+    #[test]
+    fn haiku_5_5_accepts_inference_geo_and_older_haiku_does_not() {
+        for model in ["claude-haiku-5-5", "claude-haiku-5-5-20261101"] {
+            assert!(anthropic_supports_inference_geo(model), "{model}");
+        }
+        assert!(!anthropic_supports_inference_geo("claude-haiku-4-5"));
+    }
+
+    #[test]
     fn a_long_context_tier_never_reprices_a_sibling_with_its_own_row() {
         for (model, input, output) in [("gpt-5.4-mini", 0.75, 4.50), ("gpt-5.4-nano", 0.20, 1.25)] {
             let r = rates_at(model, 300_000, at("2026-12-10T00:00:00Z")).unwrap();
@@ -2465,6 +2483,12 @@ mod tests {
                 "longContext.cacheWritePer1m",
                 optional_rate(entry, id, "cacheWritePer1m"),
                 row.cache_write_per_1m,
+            );
+            assert_optional_rate_eq(
+                id,
+                "longContext.cacheWrite1hPer1m",
+                optional_rate(entry, id, "cacheWrite1hPer1m"),
+                row.cache_write_1h_per_1m,
             );
         }
 
