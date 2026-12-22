@@ -1,6 +1,6 @@
 # Model pricing and Nova Guard cost accounting
 
-The gateway's checked-in pricing catalog is version **`2026.12.10`**. All token
+The gateway's checked-in pricing catalog is version **`2026.12.21`**. All token
 rates are USD per 1,000,000 tokens. Nova Guard uses these rates to reserve and
 settle cost-cap usage; they are policy estimates, not a provider invoice.
 
@@ -49,7 +49,7 @@ provider-reported charge. For `xai` / `grok`, a supplied
 USD and documents the total as including cache discounts and server-side tools.
 When that field is absent, the gateway falls back to catalog arithmetic. No
 other provider is configured as an authoritative cost source in catalog version
-`2026.12.10`.
+`2026.12.21`.
 
 ## Lookup and defensive pricing
 
@@ -62,8 +62,11 @@ Lookup lowercases the model ID and applies these rules:
    match `gpt-4o`, while `gpt-4oxyz` cannot.
 
 The current exact aliases are `gpt-5.6` and `daybreak-blue-latest` to
-`gpt-5.6-sol`, `daybreak-red-latest` to `gpt-5.6-cyber`, and
-`gemini-3-flash-preview` to `gemini-3-flash`.
+`gpt-5.6-sol`, `daybreak-red-latest` to `gpt-5.6-cyber`,
+`gemini-3-flash-preview` to `gemini-3-flash`, and
+`gemini-3.1-flash-lite-preview` to `gemini-3.1-flash-lite`. The last target is
+a platform-only row, so the gateway still prices that id at the unknown-model
+maximum.
 
 Lookup does not strip routing prefixes such as `models/`, `vertex_ai/` or
 `groq/`: the gateway prices the model id it sends to the provider, and some
