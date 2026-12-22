@@ -1,6 +1,6 @@
 # Model pricing and Nova Guard cost accounting
 
-The gateway's checked-in pricing catalog is version **`2026.12.22`**. All token
+The gateway's checked-in pricing catalog is version **`2026.12.21`**. All token
 rates are USD per 1,000,000 tokens. Nova Guard uses these rates to reserve and
 settle cost-cap usage; they are policy estimates, not a provider invoice.
 
@@ -49,7 +49,7 @@ provider-reported charge. For `xai` / `grok`, a supplied
 USD and documents the total as including cache discounts and server-side tools.
 When that field is absent, the gateway falls back to catalog arithmetic. No
 other provider is configured as an authoritative cost source in catalog version
-`2026.12.22`.
+`2026.12.21`.
 
 ## Lookup and defensive pricing
 
