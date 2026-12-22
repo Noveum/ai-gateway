@@ -312,6 +312,33 @@
 		},
 		{
 			"policy": {
+				"name": "json schema with a bounded word pattern",
+				"type": "JSON_SCHEMA",
+				"mode": "ENFORCE",
+				"enabled": true,
+				"failClosed": true,
+				"priority": 100,
+				"config": {
+					"phase": "output",
+					"schema": {
+						"type": "object",
+						"required": ["username"],
+						"properties": {
+							"username": { "type": "string", "pattern": "^\\w{3,30}$" }
+						}
+					},
+					"allowMarkdownCodeFences": true,
+					"action": "BLOCK"
+				}
+			},
+			"sample": {
+				"phase": "output",
+				"blocked": { "model": "gpt-4o", "text": "{\"username\":\"a\"}" },
+				"allowed": { "model": "gpt-4o", "text": "{\"username\":\"user_1\"}" }
+			}
+		},
+		{
+			"policy": {
 				"name": "json schema with an anchor",
 				"type": "JSON_SCHEMA",
 				"mode": "ENFORCE",

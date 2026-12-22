@@ -213,6 +213,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --lib
 cargo test --locked --test novaguard_platform
+cargo test --locked --test platform_policy_fixtures
 cargo test --locked --test policy_integration
 cargo check --locked --target wasm32-unknown-unknown --no-default-features --lib
 worker-build --release
