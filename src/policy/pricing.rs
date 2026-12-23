@@ -407,8 +407,8 @@ impl BillableUsage {
 ///
 /// **Derived from the catalog rather than hard-coded**: the maximum input rate
 /// and the maximum output rate over every Rust runtime row — base, announced
-/// and long-context. Today input is bounded by `o1` at $15.00/M and output by
-/// `gpt-5.6-cyber` at $75.00/M. Adding a pricier runtime row automatically
+/// and long-context. Today input is bounded by the `gpt-6.3-astra` long-context
+/// tier at $16.00/M and output by `gpt-5.6-cyber` at $75.00/M. Adding a pricier runtime row automatically
 /// raises the assumption, so an unknown model can never be estimated below a
 /// model the compiled gateway knows how to price
 /// (`assumed_rate_bounds_every_catalog_rate` pins this).
@@ -637,6 +637,7 @@ pub fn anthropic_supports_inference_geo(model: &str) -> bool {
         "claude-fable-5",
         "claude-mythos-5",
         "claude-mythos-preview",
+        "claude-haiku-5-5",
     ]
     .iter()
     .any(|family| is_family(&model, family));
@@ -703,7 +704,7 @@ fn resolve_rates_at(model: &str, input_tokens: u32, at: DateTime<Utc>) -> Option
                 output_per_1m: tier.output_per_1m,
                 cached_input_per_1m: tier.cached_input_per_1m,
                 cache_write_per_1m: tier.cache_write_per_1m,
-                cache_write_1h_per_1m: None,
+                cache_write_1h_per_1m: tier.cache_write_1h_per_1m,
             });
         }
     }
@@ -1599,8 +1600,8 @@ mod tests {
             assert!(r.input_per_1m <= a.input_per_1m, "{} tier input", r.id);
             assert!(r.output_per_1m <= a.output_per_1m, "{} tier output", r.id);
         }
-        // Input is bounded by o1; output by GPT-5.6 Cyber.
-        assert_eq!((a.input_per_1m, a.output_per_1m), (15.00, 75.00));
+        // Input is bounded by the GPT-6.3 Astra long-context tier; output by GPT-5.6 Cyber.
+        assert_eq!((a.input_per_1m, a.output_per_1m), (16.00, 75.00));
         let unknown = price_call("totally-made-up-model-xyz", 10_000, 10_000).usd;
         for r in catalog::MODEL_ROWS {
             assert!(
@@ -2105,7 +2106,7 @@ mod tests {
     #[test]
     fn models_the_platform_pays_for_price_from_their_own_rows() {
         type Rates = (f64, f64, Option<f64>, Option<f64>, Option<f64>);
-        let cases: [(&str, Rates); 12] = [
+        let cases: [(&str, Rates); 16] = [
             ("gpt-6.1-sol", (2.00, 10.00, Some(0.10), Some(2.50), None)),
             ("gpt-5.5", (5.00, 30.00, Some(0.50), Some(0.0), None)),
             ("gpt-5.4", (2.50, 15.00, Some(0.25), Some(0.0), None)),
@@ -2117,6 +2118,19 @@ mod tests {
                 "claude-opus-4-5",
                 (5.00, 25.00, Some(0.50), Some(6.25), Some(10.00)),
             ),
+            (
+                "claude-opus-5-6",
+                (4.00, 20.00, Some(0.20), Some(5.00), Some(8.00)),
+            ),
+            (
+                "claude-sonnet-5-6",
+                (2.00, 10.00, Some(0.10), Some(2.50), Some(4.00)),
+            ),
+            (
+                "claude-haiku-5-5",
+                (0.10, 0.50, Some(0.01), Some(0.125), Some(0.20)),
+            ),
+            ("gpt-6.2-sol", (2.00, 10.00, Some(0.10), Some(2.50), None)),
             (
                 "claude-opus-5-5",
                 (4.00, 20.00, Some(0.20), Some(5.00), Some(8.00)),
@@ -2191,6 +2205,32 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn haiku_5_5_takes_its_higher_rates_only_above_100k_input_tokens() {
+        let t = at("2026-12-22T00:00:00Z");
+        for (input_tokens, input, output) in [(100_000, 0.10, 0.50), (100_001, 0.50, 2.50)] {
+            let r = rates_at("claude-haiku-5-5", input_tokens, t).unwrap();
+            assert_eq!((r.input_per_1m, r.output_per_1m), (input, output));
+        }
+    }
+
+    #[test]
+    fn haiku_5_5_hour_long_cache_writes_cost_twice_input_on_both_sides_of_100k() {
+        let t = at("2026-12-22T00:00:00Z");
+        for (input_tokens, hour_write) in [(100_000, 0.20), (100_001, 1.00)] {
+            let r = rates_at("claude-haiku-5-5", input_tokens, t).unwrap();
+            assert_eq!(r.cache_write_1h_per_1m, Some(hour_write));
+        }
+    }
+
+    #[test]
+    fn haiku_5_5_accepts_inference_geo_and_older_haiku_does_not() {
+        for model in ["claude-haiku-5-5", "claude-haiku-5-5-20261101"] {
+            assert!(anthropic_supports_inference_geo(model), "{model}");
+        }
+        assert!(!anthropic_supports_inference_geo("claude-haiku-4-5"));
     }
 
     #[test]
@@ -2443,6 +2483,12 @@ mod tests {
                 "longContext.cacheWritePer1m",
                 optional_rate(entry, id, "cacheWritePer1m"),
                 row.cache_write_per_1m,
+            );
+            assert_optional_rate_eq(
+                id,
+                "longContext.cacheWrite1hPer1m",
+                optional_rate(entry, id, "cacheWrite1hPer1m"),
+                row.cache_write_1h_per_1m,
             );
         }
 

@@ -17,7 +17,7 @@
 
 /// The rate card these rows came from. Recorded on every usage and
 /// reservation record so a billed amount can be traced back to it.
-pub const CATALOG_VERSION: &str = "2026.12.22";
+pub const CATALOG_VERSION: &str = "2026.12.22.1";
 
 /// One model's published rates.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -271,6 +271,87 @@ pub const MODEL_ROWS: &[CatalogRow] = &[
         cached_input_per_1m: Some(0.2),
         cache_write_per_1m: Some(2.5),
         cache_write_1h_per_1m: Some(4.0),
+    },
+    CatalogRow {
+        id: "claude-fable-5-2",
+        provider: "anthropic",
+        input_per_1m: 8.0,
+        output_per_1m: 40.0,
+        cached_input_per_1m: Some(0.2),
+        cache_write_per_1m: Some(10.0),
+        cache_write_1h_per_1m: Some(16.0),
+    },
+    CatalogRow {
+        id: "claude-fable-5-1",
+        provider: "anthropic",
+        input_per_1m: 10.0,
+        output_per_1m: 50.0,
+        cached_input_per_1m: Some(0.25),
+        cache_write_per_1m: Some(12.5),
+        cache_write_1h_per_1m: Some(20.0),
+    },
+    CatalogRow {
+        id: "claude-opus-5-6",
+        provider: "anthropic",
+        input_per_1m: 4.0,
+        output_per_1m: 20.0,
+        cached_input_per_1m: Some(0.2),
+        cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: Some(8.0),
+    },
+    CatalogRow {
+        id: "claude-sonnet-5-6",
+        provider: "anthropic",
+        input_per_1m: 2.0,
+        output_per_1m: 10.0,
+        cached_input_per_1m: Some(0.1),
+        cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: Some(4.0),
+    },
+    CatalogRow {
+        id: "claude-sonnet-5-5",
+        provider: "anthropic",
+        input_per_1m: 2.0,
+        output_per_1m: 10.0,
+        cached_input_per_1m: Some(0.1),
+        cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: Some(4.0),
+    },
+    CatalogRow {
+        id: "claude-haiku-5-5",
+        provider: "anthropic",
+        input_per_1m: 0.1,
+        output_per_1m: 0.5,
+        cached_input_per_1m: Some(0.01),
+        cache_write_per_1m: Some(0.125),
+        cache_write_1h_per_1m: Some(0.2),
+    },
+    CatalogRow {
+        id: "gpt-6.3-astra",
+        provider: "openai",
+        input_per_1m: 8.0,
+        output_per_1m: 40.0,
+        cached_input_per_1m: Some(0.4),
+        cache_write_per_1m: Some(10.0),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-6.2-sol",
+        provider: "openai",
+        input_per_1m: 2.0,
+        output_per_1m: 10.0,
+        cached_input_per_1m: Some(0.1),
+        cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: None,
+    },
+    CatalogRow {
+        id: "gpt-6.1-terra",
+        provider: "openai",
+        input_per_1m: 1.0,
+        output_per_1m: 5.0,
+        cached_input_per_1m: Some(0.05),
+        cache_write_per_1m: Some(1.25),
+        cache_write_1h_per_1m: None,
     },
     CatalogRow {
         id: "claude-opus-5-5",
@@ -779,6 +860,7 @@ pub struct LongContextRow {
     pub output_per_1m: f64,
     pub cached_input_per_1m: Option<f64>,
     pub cache_write_per_1m: Option<f64>,
+    pub cache_write_1h_per_1m: Option<f64>,
 }
 
 pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
@@ -789,6 +871,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.2),
         cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-6-luna",
@@ -797,6 +880,43 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 0.75,
         cached_input_per_1m: Some(0.02),
         cache_write_per_1m: Some(0.25),
+        cache_write_1h_per_1m: None,
+    },
+    LongContextRow {
+        id: "gpt-6.3-astra",
+        threshold_input_tokens: 272000,
+        input_per_1m: 16.0,
+        output_per_1m: 60.0,
+        cached_input_per_1m: Some(0.8),
+        cache_write_per_1m: Some(20.0),
+        cache_write_1h_per_1m: None,
+    },
+    LongContextRow {
+        id: "gpt-6.2-sol",
+        threshold_input_tokens: 272000,
+        input_per_1m: 4.0,
+        output_per_1m: 15.0,
+        cached_input_per_1m: Some(0.2),
+        cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
+    },
+    LongContextRow {
+        id: "gpt-6.1-terra",
+        threshold_input_tokens: 272000,
+        input_per_1m: 2.0,
+        output_per_1m: 7.5,
+        cached_input_per_1m: Some(0.1),
+        cache_write_per_1m: Some(2.5),
+        cache_write_1h_per_1m: None,
+    },
+    LongContextRow {
+        id: "claude-haiku-5-5",
+        threshold_input_tokens: 100000,
+        input_per_1m: 0.5,
+        output_per_1m: 2.5,
+        cached_input_per_1m: Some(0.05),
+        cache_write_per_1m: Some(0.625),
+        cache_write_1h_per_1m: Some(1.0),
     },
     LongContextRow {
         id: "gpt-5.5",
@@ -805,6 +925,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 45.0,
         cached_input_per_1m: Some(1.0),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.4",
@@ -813,6 +934,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 22.5,
         cached_input_per_1m: Some(0.5),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-luna",
@@ -821,6 +943,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 1.8,
         cached_input_per_1m: Some(0.04),
         cache_write_per_1m: Some(0.5),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-terra",
@@ -829,6 +952,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 18.0,
         cached_input_per_1m: Some(0.4),
         cache_write_per_1m: Some(5.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gpt-5.6-sol",
@@ -837,6 +961,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 30.0,
         cached_input_per_1m: Some(0.8),
         cache_write_per_1m: Some(10.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "gemini-2.5-pro",
@@ -845,6 +970,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 15.0,
         cached_input_per_1m: Some(0.25),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
     LongContextRow {
         id: "grok-4.3",
@@ -853,6 +979,7 @@ pub const LONG_CONTEXT_ROWS: &[LongContextRow] = &[
         output_per_1m: 5.0,
         cached_input_per_1m: Some(0.4),
         cache_write_per_1m: Some(0.0),
+        cache_write_1h_per_1m: None,
     },
 ];
 
