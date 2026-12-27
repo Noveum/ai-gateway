@@ -309,14 +309,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn greenpt_extracts_billed_output_from_total_tokens() {
+        let frame = serde_json::json!({
+            "usage": {"prompt_tokens": 11, "completion_tokens": 4, "total_tokens": 18}
+        });
+        let metrics = get_metrics_extractor("GreenPT").extract_metrics(&frame);
+        assert_eq!(metrics.output_tokens, Some(7));
+    }
+
+    #[test]
     fn greenpt_meters_buffered_and_streamed_usage_without_a_done_marker() {
         use crate::policy::metering::{extract_actual_usage_priced, StreamUsageScanner};
+        use crate::policy::pricing::{parse_usage, price_usage, BillableUsage};
 
         let extractor = get_metrics_extractor("GreenPT");
         for model in ["deepseek-v4.1-flash-1214", "glm-5.4"] {
             let frame = serde_json::json!({
                 "model": model, "choices": [],
-                "usage": {"prompt_tokens": 11, "completion_tokens": 4, "total_tokens": 15}
+                "usage": {
+                    "prompt_tokens": 11, "completion_tokens": 4, "total_tokens": 15,
+                    "prompt_tokens_details": {"cached_tokens": 7}
+                }
             });
             let buffered = extractor.extract_metrics(&frame);
             let streamed = extractor
@@ -335,7 +348,18 @@ mod tests {
             }
             scanner.finish();
             let usage = extract_actual_usage_priced(model, "greenpt", &frame).unwrap();
-            assert!(usage.cost_usd.is_some_and(|cost| cost > 0.0));
+            let parsed = parse_usage(model, "greenpt", &frame).unwrap();
+            assert_eq!(parsed.uncached_input_tokens, 4);
+            assert_eq!(parsed.cache_read_tokens, 7);
+            assert_eq!(usage.input_tokens, 11);
+            let expected = BillableUsage {
+                cache_read_tokens: 7,
+                ..BillableUsage::from_tokens(4, 4)
+            };
+            assert_eq!(
+                usage.cost_usd,
+                Some(price_usage(model, &expected).total_usd)
+            );
             assert_eq!(scanner.usage_priced(model, "greenpt"), Some(usage));
         }
     }

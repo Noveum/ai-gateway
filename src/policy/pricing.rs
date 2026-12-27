@@ -1206,6 +1206,7 @@ fn prompt_tokens_include_cache(provider: &str) -> bool {
             | "azure"
             | "azure_openai"
             | "openai_compatible"
+            | "greenpt"
             | "groq"
             | "together"
             | "fireworks"
