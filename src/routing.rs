@@ -80,6 +80,7 @@ pub fn resolve_provider(name: &str) -> Option<ProviderRoute> {
         "together" => ("https://api.together.xyz", false),
         "fireworks" => ("https://api.fireworks.ai/inference/v1", true),
         "mistral" => ("https://api.mistral.ai", false),
+        "greenpt" => ("https://api.greenpt.ai", false),
         "deepseek" => ("https://api.deepseek.com", false),
         "xai" | "grok" => ("https://api.x.ai", false),
         "openrouter" => ("https://openrouter.ai/api", false),
@@ -571,6 +572,7 @@ pub fn prepare_strict_admission_body(
             | "together"
             | "fireworks"
             | "mistral"
+            | "greenpt"
             | "deepseek"
             | "xai"
             | "grok"
@@ -2672,6 +2674,7 @@ mod tests {
             "together",
             "fireworks",
             "mistral",
+            "greenpt",
             "deepseek",
             "xai",
             "grok",

@@ -18,10 +18,21 @@ API key>`. Token usage and per-request cost are extracted from the standard
 | `mistral` | `https://api.mistral.ai/v1` | `Bearer $MISTRAL_API_KEY` | https://docs.mistral.ai/getting-started/models/ |
 | `cohere` | `https://api.cohere.ai/compatibility/v1` | `Bearer $COHERE_API_KEY` | https://docs.cohere.com/docs/models |
 | `google` / `gemini` | `https://generativelanguage.googleapis.com/v1beta/openai` | `Bearer $GEMINI_API_KEY` | https://ai.google.dev/gemini-api/docs/models |
+| `greenpt` | `https://api.greenpt.ai/v1` | `Bearer $GREENPT_API_KEY` | https://docs.greenpt.ai/models |
 | `deepseek` | `https://api.deepseek.com/v1` | `Bearer $DEEPSEEK_API_KEY` | https://api-docs.deepseek.com/quick_start/pricing |
 | `xai` / `grok` | `https://api.x.ai/v1` | `Bearer $XAI_API_KEY` | https://docs.x.ai/docs/models |
 | `openrouter` | `https://openrouter.ai/api/v1` | `Bearer $OPENROUTER_API_KEY` | https://openrouter.ai/models |
 | `perplexity` | `https://api.perplexity.ai` | `Bearer $PERPLEXITY_API_KEY` | https://docs.perplexity.ai/guides/model-cards |
+
+Use `x-provider: greenpt` with `deepseek-v4.1-flash-1214` or `glm-5.4` on
+the EU endpoint. Both accept API credit keys. The DeepSeek snapshot also
+accepts a Pro Max plan key.
+
+GreenPT costs shown by the gateway are estimates. The USD catalog matches
+model IDs across providers, including aliases and family prefixes. A match
+can use another provider's rate. An unmatched ID uses the assumed maximum
+rate, or a `cost_cap` with `failClosed: true` blocks it. For the actual
+EUR rates, see [GreenPT pricing](https://docs.greenpt.ai/pricing).
 
 > Pricing note: OpenRouter is a meta-router. A returned model that matches the
 > catalog is priced normally; an unmatched model receives the conservative
