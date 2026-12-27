@@ -93,6 +93,7 @@ pub use together::TogetherProvider;
 fn openai_compatible(name: &str) -> Option<OpenAICompatibleProvider> {
     let (canonical, base, strip_v1): (&'static str, &'static str, bool) = match name {
         "mistral" => ("mistral", "https://api.mistral.ai", false),
+        "greenpt" => ("greenpt", "https://api.greenpt.ai", false),
         "deepseek" => ("deepseek", "https://api.deepseek.com", false),
         "xai" | "grok" => ("xai", "https://api.x.ai", false),
         "openrouter" => ("openrouter", "https://openrouter.ai/api", false),
@@ -147,6 +148,7 @@ mod tests {
             "cohere",
             "google",
             "gemini",
+            "greenpt",
             "deepseek",
             "xai",
             "grok",
@@ -165,6 +167,34 @@ mod tests {
         assert!(create_provider("OpenAI").is_ok());
         assert!(create_provider("DeepSeek").is_ok());
         assert!(create_provider("GEMINI").is_ok());
+    }
+
+    #[tokio::test]
+    async fn greenpt_routes_chat_identically_on_native_and_worker() {
+        let provider = create_provider("GreenPT").unwrap();
+        let route = crate::routing::resolve_provider("GreenPT").unwrap();
+        let path = "/v1/chat/completions";
+        let url = "https://api.greenpt.ai/v1/chat/completions";
+        assert_eq!(provider.name(), "greenpt");
+        assert_eq!(provider.base_url() + &provider.transform_path(path), url);
+        assert_eq!(crate::routing::upstream_url(&route, path), url);
+
+        let mut headers = HeaderMap::new();
+        assert!(matches!(
+            provider.process_headers(&headers),
+            Err(AppError::MissingApiKey)
+        ));
+        headers.insert("authorization", "Bearer test-key".parse().unwrap());
+        headers.insert("x-provider", "greenpt".parse().unwrap());
+        let upstream = provider.process_headers(&headers).unwrap();
+        assert_eq!(upstream["authorization"], "Bearer test-key");
+        assert!(!upstream.contains_key("x-provider"));
+
+        let body = Bytes::from_static(br#"{"model":"deepseek-v4.1-flash-1214","messages":[]}"#);
+        assert_eq!(
+            provider.prepare_request_body(body.clone()).await.unwrap(),
+            body
+        );
     }
 
     #[test]
